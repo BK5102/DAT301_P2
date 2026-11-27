@@ -41,6 +41,9 @@ The raw file is **not** stored in this repo.
 | `books_clean.csv` | Cleaned data, **one row per book title**. Use for rating-only questions (Q1, Q5) |
 | `books_priced_clean.csv` | Cleaned data, **one row per book title that has a price**. Use for any question involving price (Q2, Q3, Q4) |
 | `genre_rating_summary.csv` | **One row per genre**: number of books, mean rating, standard deviation of rating. Use for Q1 and Q5 |
+| `Q5_rating_consistency.ipynb` | Q5 analysis: most vs least consistent genres (loads `genre_rating_summary.csv` from this repo) |
+| `q5_most_consistent.png` | Q5 graph 1: the 5 genres with the lowest rating standard deviation |
+| `q5_least_consistent.png` | Q5 graph 2: the 5 genres with the highest rating standard deviation |
 
 > Start from the three CSV files. There is no need to re-run the cleaning to make charts.
 
@@ -141,7 +144,7 @@ Literature & Fiction, Children's Books, Mystery, Thriller & Suspense, Teen & You
 | 2 | Scatter plot of rating vs price for each genre, plus the correlation per genre |
 | 3 | Compare the per-genre correlations side by side. Optionally fit a model with a rating x genre interaction |
 | 4 | Box plot of `final_price` by `seller_type`, overall and by genre |
-| 5 | Two bar charts: the genres with the lowest vs highest `std_rating` |
+| 5 | **Done**, see section 7 and `Q5_rating_consistency.ipynb` |
 
 Tips:
 - Small genres (about 25 to 30 books) give noisy correlations, so be careful reading too much into a single genre.
@@ -149,4 +152,16 @@ Tips:
 
 ---
 
+## 7. Results
 
+### Q5: Which genres have the most consistent or inconsistent ratings?
+
+Consistency is measured with the standard deviation of ratings in each genre (lower = more consistent). Notebook: `Q5_rating_consistency.ipynb`.
+
+![5 most consistent genres](q5_most_consistent.png)
+
+![5 least consistent genres](q5_least_consistent.png)
+
+- **Most consistent:** Business & Money (0.079), Self-Help (0.084), Christian Books & Bibles (0.085), Crafts, Hobbies & Home (0.095), Children's Books (0.102). Mostly non-fiction.
+- **Least consistent:** Mystery, Thriller & Suspense (0.193), Literature & Fiction (0.188), Biographies & Memoirs (0.181), Science Fiction & Fantasy (0.181), Teen & Young Adult (0.175). Mostly fiction, and these genres also have lower average ratings.
+- **Limitations:** ratings cannot go above 5, so genres with very high averages (Children's Books, 4.81) have less room to spread out. Small genres (29 to 31 books) give less reliable standard deviations. All books have 10,000+ reviews, so results describe popular books only.
