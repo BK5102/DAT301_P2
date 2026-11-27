@@ -37,7 +37,7 @@ The raw file is **not** stored in this repo.
 | File | What it is |
 |---|---|
 | `README.md` | This file |
-| `<notebook_name>.ipynb` | The data wrangling and cleaning notebook (run top to bottom to reproduce everything) |
+| `Datawrangling.pdf | The data wrangling and cleaning notebook (run top to bottom to reproduce everything) |
 | `books_clean.csv` | Cleaned data, **one row per book title**. Use for rating-only questions (Q1, Q5) |
 | `books_priced_clean.csv` | Cleaned data, **one row per book title that has a price**. Use for any question involving price (Q2, Q3, Q4) |
 | `genre_rating_summary.csv` | **One row per genre**: number of books, mean rating, standard deviation of rating. Use for Q1 and Q5 |
