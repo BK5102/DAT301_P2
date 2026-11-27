@@ -149,21 +149,4 @@ Tips:
 
 ---
 
-## 7. Limitations (mention these in the write-up)
 
-- **No year filter.** `date_first_available` is about 99.9% empty and `timestamp` is just the scrape date (Dec 21-22, 2021), so we filter by genre size instead.
-- **`number_of_sellers` is about 99.8% empty** (only 4 values). Q4 therefore uses `seller_type` (Amazon vs third-party) as a proxy for the seller situation.
-- **Narrow rating range.** Every book has 10,000+ reviews, so ratings are all high (3.4 to 4.9). This is a selection effect, and genre differences in rating will be small.
-- **Prices are a December 2021 snapshot,** and a third-party price may be for a new or a used copy.
-- **Missing prices are not random** (mostly listings with no purchasable copy), so price results describe books that have a listed price.
-- **Small genres** give noisy per-genre correlations.
-
----
-
-## 8. Requirements
-
-- Python 3
-- `pandas`, `numpy` (the `json` module is built in)
-- For the analysis phase: `matplotlib` and/or `seaborn`, and `scipy` or `statsmodels` for the tests
-
-To reproduce the cleaning, open the notebook and use **Kernel > Restart & Run All**.
