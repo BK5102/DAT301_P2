@@ -41,6 +41,9 @@ The raw file is **not** stored in this repo.
 | `books_clean.csv` | Cleaned data, **one row per book title**. Use for rating-only questions (Q1, Q5) |
 | `books_priced_clean.csv` | Cleaned data, **one row per book title that has a price**. Use for any question involving price (Q2, Q3, Q4) |
 | `genre_rating_summary.csv` | **One row per genre**: number of books, mean rating, standard deviation of rating. Use for Q1 and Q5 |
+| `Q3_rating_price_by_genre.ipynb` | Q3 analysis: rating vs price inside each genre, and whether the slopes differ by genre (loads `books_priced_clean.csv` from this repo) |
+| `q3_correlation_by_genre.png` | Q3 graph 1: Spearman correlation between rating and price for each of the 12 genres |
+| `q3_scatter_by_genre.png` | Q3 graph 2: rating vs price scatter for each genre |
 | `Q5_rating_consistency.ipynb` | Q5 analysis: most vs least consistent genres (loads `genre_rating_summary.csv` from this repo) |
 | `q5_rating_spread.png` | Q5 graph: rating standard deviation for all 12 genres, fiction highlighted (still image) |
 | `q5_rating_spread.gif` | Q5 graph, animated (for the Google Slides deck: Insert → Image → Upload) |
@@ -142,7 +145,7 @@ Literature & Fiction, Children's Books, Mystery, Thriller & Suspense, Teen & You
 |---|---|
 | 1 | Bar chart of mean rating by genre. Test differences with ANOVA or Kruskal-Wallis (ratings are discrete and skewed) |
 | 2 | Scatter plot of rating vs price for each genre, plus the correlation per genre |
-| 3 | Compare the per-genre correlations side by side. Optionally fit a model with a rating x genre interaction |
+| 3 | **Done**, see `Q3_rating_price_by_genre.ipynb` |
 | 4 | Box plot of `final_price` by `seller_type`, overall and by genre |
 | 5 | **Done**, see section 7 and `Q5_rating_consistency.ipynb` |
 
