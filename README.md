@@ -13,7 +13,7 @@ This repo has the cleaned datasets and the notebook that produced them, so every
 2. Within each genre, is rating correlated with price (`final_price`)?
 3. Does genre change the rating-price relationship?
 4. Does seller type (Amazon vs third-party) relate to price?
-5. Which genres have the most consistent or inconsistent ratings? (two graphs: consistent vs inconsistent)
+5. Which genres have the most consistent or inconsistent ratings? (one combined graph of all 12 genres, plus an animated version for the slides)
 
 ---
 
@@ -42,8 +42,8 @@ The raw file is **not** stored in this repo.
 | `books_priced_clean.csv` | Cleaned data, **one row per book title that has a price**. Use for any question involving price (Q2, Q3, Q4) |
 | `genre_rating_summary.csv` | **One row per genre**: number of books, mean rating, standard deviation of rating. Use for Q1 and Q5 |
 | `Q5_rating_consistency.ipynb` | Q5 analysis: most vs least consistent genres (loads `genre_rating_summary.csv` from this repo) |
-| `q5_most_consistent.png` | Q5 graph 1: the 5 genres with the lowest rating standard deviation |
-| `q5_least_consistent.png` | Q5 graph 2: the 5 genres with the highest rating standard deviation |
+| `q5_rating_spread.png` | Q5 graph: rating standard deviation for all 12 genres, fiction highlighted (still image) |
+| `q5_rating_spread.gif` | Q5 graph, animated (for the Google Slides deck: Insert → Image → Upload) |
 
 > Start from the three CSV files. There is no need to re-run the cleaning to make charts.
 
@@ -158,10 +158,11 @@ Tips:
 
 Consistency is measured with the standard deviation of ratings in each genre (lower = more consistent). Notebook: `Q5_rating_consistency.ipynb`.
 
-![5 most consistent genres](q5_most_consistent.png)
+![Rating spread by genre, animated](q5_rating_spread.gif)
 
-![5 least consistent genres](q5_least_consistent.png)
+Still version: [`q5_rating_spread.png`](q5_rating_spread.png). Orange = fiction, grey = mixed (Children's Books), navy = non-fiction.
 
-- **Most consistent:** Business & Money (0.079), Self-Help (0.084), Christian Books & Bibles (0.085), Crafts, Hobbies & Home (0.095), Children's Books (0.102). Mostly non-fiction.
-- **Least consistent:** Mystery, Thriller & Suspense (0.193), Literature & Fiction (0.188), Biographies & Memoirs (0.181), Science Fiction & Fantasy (0.181), Teen & Young Adult (0.175). Mostly fiction, and these genres also have lower average ratings.
-- **Limitations:** ratings cannot go above 5, so genres with very high averages (Children's Books, 4.81) have less room to spread out. Small genres (29 to 31 books) give less reliable standard deviations. All books have 10,000+ reviews, so results describe popular books only.
+- **Least consistent:** Mystery, Thriller & Suspense (0.193), Literature & Fiction (0.188), Science Fiction & Fantasy (0.181), Biographies & Memoirs (0.181), Teen & Young Adult (0.175). **4 of these 5 are fiction**; Biographies & Memoirs is the one non-fiction exception.
+- **Most consistent:** Business & Money (0.079), Self-Help (0.084), Christian Books & Bibles (0.085), Crafts, Hobbies & Home (0.095), Children's Books (0.102). Practical non-fiction plus Children's Books.
+- Fiction genres average a std of 0.184 vs 0.113 for non-fiction. Genres with a lower average rating spread more (Spearman ρ = −0.71 across the 12 genres, p = 0.01).
+- **Limitations:** ratings cannot go above 5, so genres with very high averages (Children's Books, 4.81) have less room to spread out. Small genres (29 to 31 books) give less reliable standard deviations. Fiction / non-fiction is our own grouping, and Children's Books mixes both. All books have 10,000+ reviews, so results describe popular books only.
